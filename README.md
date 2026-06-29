@@ -111,7 +111,11 @@ CyberSanitize/
 │   ├── requests.log            # Runtime log — created automatically, not committed
 │   └── .gitkeep                # Keeps the logs/ folder tracked in Git
 │
-├── screenshots/                # Add project screenshots here for the README
+├── screenshots/                # Project screenshots
+│   ├── Protected Website.png
+│   ├── Successful Login.png
+│   ├── Blocked SQL Injection.png
+│   ├── WAF Dashboard.png
 │   └── .gitkeep
 │
 ├── requirements.txt            # Python dependencies
@@ -239,16 +243,23 @@ All patterns are defined in `gateway/rules.py` and can be extended without modif
 
 ## Screenshots
 
-> Add screenshots of the protected website and the WAF dashboard to `screenshots/` and link them here.
+### Protected Website — Home
+![Protected Website](screenshots/Protected%20Website.png)
 
-```
-screenshots/
-├── protected-site-home.png
-├── protected-site-login.png
-├── waf-dashboard.png
-├── block-message.png
-└── dashboard-attack-log.png
-```
+---
+
+### Successful Login — Clean Request Forwarded
+![Successful Login](screenshots/Successful%20Login.png)
+
+---
+
+### Blocked SQL Injection — 403 Response
+![Blocked SQL Injection](screenshots/Blocked%20SQL%20Injection.png)
+
+---
+
+### CyberSanitize WAF Dashboard
+![WAF Dashboard](screenshots/WAF%20Dashboard.png)
 
 ---
 
