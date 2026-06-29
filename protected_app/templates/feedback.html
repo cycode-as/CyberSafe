@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feedback — InfoTech Corporation</title>
+<link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body>
+<nav class="navbar">
+  <div class="nav-brand">🏢 InfoTech Corporation</div>
+  <div class="nav-links">
+    <a href="/">Home</a>
+    <a href="/login">Login</a>
+    <a href="/register">Register</a>
+    <a href="/search">Search</a>
+    <a href="/feedback" class="active">Feedback</a>
+  </div>
+</nav>
+<main class="container">
+  <div class="form-box">
+    <h2>💬 Feedback</h2>
+    <p class="form-sub">We value your opinion. Share your thoughts with us.</p>
+    <div class="field">
+      <label>Your Name</label>
+      <input type="text" id="fname" placeholder="Your name">
+    </div>
+    <div class="field">
+      <label>Message</label>
+      <textarea id="fmsg" rows="4" placeholder="Write your feedback..."></textarea>
+    </div>
+    <button onclick="doFeedback()">Submit →</button>
+    <div id="result" class="result"></div>
+  </div>
+</main>
+<footer class="footer">
+  <small>Protected by ⬡ CyberSafe WAF</small>
+</footer>
+<script src="/static/js/waf-handler.js"></script>
+<script>
+function doFeedback() {
+  const fields = { name: 'fname', message: 'fmsg' };
+  submitToGateway('/submit/feedback', fields, 'result');
+}
+</script>
+</body>
+</html>

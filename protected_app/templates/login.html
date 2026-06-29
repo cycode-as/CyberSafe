@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login — InfoTech Corporation</title>
+<link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body>
+<nav class="navbar">
+  <div class="nav-brand">🏢 InfoTech Corporation</div>
+  <div class="nav-links">
+    <a href="/">Home</a>
+    <a href="/login" class="active">Login</a>
+    <a href="/register">Register</a>
+    <a href="/search">Search</a>
+    <a href="/feedback">Feedback</a>
+  </div>
+</nav>
+<main class="container">
+  <div class="form-box">
+    <h2>🔐 Login</h2>
+    <p class="form-sub">Enter your credentials to access your account.</p>
+    <div class="field">
+      <label>Username</label>
+      <input type="text" id="username" placeholder="Enter username">
+    </div>
+    <div class="field">
+      <label>Password</label>
+      <input type="password" id="password" placeholder="Enter password">
+    </div>
+    <button onclick="doSubmit()">Login →</button>
+    <div id="result" class="result"></div>
+  </div>
+</main>
+<footer class="footer">
+  <small>Protected by ⬡ CyberSafe WAF</small>
+</footer>
+<script src="/static/js/waf-handler.js"></script>
+<script>
+function doSubmit() {
+  const fields = { username: 'username', password: 'password' };
+  submitToGateway('/submit/login', fields, 'result');
+}
+</script>
+</body>
+</html>

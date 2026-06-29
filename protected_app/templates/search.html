@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Search — InfoTech Corporation</title>
+<link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body>
+<nav class="navbar">
+  <div class="nav-brand">🏢 InfoTech Corporation</div>
+  <div class="nav-links">
+    <a href="/">Home</a>
+    <a href="/login">Login</a>
+    <a href="/register">Register</a>
+    <a href="/search" class="active">Search</a>
+    <a href="/feedback">Feedback</a>
+  </div>
+</nav>
+<main class="container">
+  <div class="form-box">
+    <h2>🔍 Search</h2>
+    <p class="form-sub">Search our product catalog.</p>
+    <div class="field">
+      <label>Search Query</label>
+      <input type="text" id="query" placeholder="Enter keywords...">
+    </div>
+    <button onclick="doSearch()">Search →</button>
+    <div id="result" class="result"></div>
+    <div id="results-list"></div>
+  </div>
+</main>
+<footer class="footer">
+  <small>Protected by ⬡ CyberSafe WAF</small>
+</footer>
+<script src="/static/js/waf-handler.js"></script>
+<script>
+async function doSearch() {
+  const fields = { query: 'query' };
+  const data = await submitToGateway('/submit/search', fields, 'result');
+  if (data && data.results) {
+    document.getElementById('results-list').innerHTML =
+      data.results.map(r => `<div class="search-result">📄 ${escapeHtml(r)}</div>`).join('');
+  }
+}
+function escapeHtml(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+</script>
+</body>
+</html>

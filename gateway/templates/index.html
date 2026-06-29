@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CyberSafe — WAF Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=IBM+Plex+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<!-- ═══════════════════════ HEADER ═══════════════════════ -->
+<header class="site-header">
+  <div class="header-inner">
+    <div class="logo-block">
+      <span class="logo-icon">⬡</span>
+      <div>
+        <div class="logo-name">CyberSafe</div>
+        <div class="logo-sub">Reverse-Proxy WAF · Security Operations Dashboard</div>
+      </div>
+    </div>
+    <div class="header-status">
+      <div class="status-group">
+        <div class="status-pill gateway-pill">
+          <span class="pulse-dot"></span>
+          <span>GATEWAY ACTIVE · :5000</span>
+        </div>
+        <div class="status-pill protected-pill" id="protected-pill">
+          <span class="dot-protected"></span>
+          <span id="protected-label">PROTECTED APP —</span>
+        </div>
+      </div>
+      <div class="header-stats">
+        <div class="hstat"><span id="h-total">0</span><label>TOTAL</label></div>
+        <div class="hstat danger"><span id="h-blocked">0</span><label>BLOCKED</label></div>
+        <div class="hstat safe"><span id="h-passed">0</span><label>PASSED</label></div>
+      </div>
+    </div>
+  </div>
+  <div class="scanline"></div>
+</header>
+
+<!-- ═══════════════════ ARCHITECTURE BANNER ═══════════════════ -->
+<div class="arch-banner">
+  <div class="arch-inner">
+    <div class="arch-node browser-node">
+      <div class="arch-icon">🌐</div>
+      <div class="arch-label">END USER</div>
+      <div class="arch-port">browser</div>
+    </div>
+    <div class="arch-conn">
+      <div class="arch-arrow-line"></div>
+      <div class="arch-arrow-label">HTTP :5000</div>
+    </div>
+    <div class="arch-node waf-node active-node">
+      <div class="arch-icon">⬡</div>
+      <div class="arch-label">CyberSafe WAF</div>
+      <div class="arch-port">:5000 · GATEWAY</div>
+    </div>
+    <div class="arch-conn">
+      <div class="arch-arrow-line red-line"></div>
+      <div class="arch-arrow-label red-label">⊘ 403 BLOCK</div>
+    </div>
+    <div class="arch-node threat-node">
+      <div class="arch-icon">🚫</div>
+      <div class="arch-label">BLOCKED</div>
+      <div class="arch-port">logged here</div>
+    </div>
+    <div class="arch-sep">│</div>
+    <div class="arch-conn">
+      <div class="arch-arrow-line green-line"></div>
+      <div class="arch-arrow-label green-label">✓ FORWARD</div>
+    </div>
+    <div class="arch-node protected-node">
+      <div class="arch-icon">🛡</div>
+      <div class="arch-label">Protected App</div>
+      <div class="arch-port">:5001 · internal</div>
+    </div>
+    <div class="arch-sep">│</div>
+    <div class="arch-conn">
+      <div class="arch-arrow-line cyan-line"></div>
+      <div class="arch-arrow-label cyan-label">👁 MONITOR</div>
+    </div>
+    <div class="arch-node admin-node active-node">
+      <div class="arch-icon">📊</div>
+      <div class="arch-label">This Dashboard</div>
+      <div class="arch-port">:5000/dashboard</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ MAIN GRID ═══════════════════════ -->
+<main class="dash-full">
+
+  <!-- ══════ TOP STATS ROW ══════ -->
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-icon">🌐</div>
+      <div class="stat-body">
+        <div class="stat-value" id="sc-total">0</div>
+        <div class="stat-label">REQUESTS PROCESSED</div>
+      </div>
+    </div>
+    <div class="stat-card danger-card">
+      <div class="stat-icon">🚨</div>
+      <div class="stat-body">
+        <div class="stat-value danger-val" id="sc-blocked">0</div>
+        <div class="stat-label">THREATS BLOCKED</div>
+      </div>
+    </div>
+    <div class="stat-card safe-card">
+      <div class="stat-icon">✅</div>
+      <div class="stat-body">
+        <div class="stat-value safe-val" id="sc-passed">0</div>
+        <div class="stat-label">REQUESTS PASSED</div>
+      </div>
+    </div>
+    <div class="stat-card critical-card">
+      <div class="stat-icon">⚠️</div>
+      <div class="stat-body">
+        <div class="stat-value critical-val" id="sc-critical">0</div>
+        <div class="stat-label">CRITICAL THREATS</div>
+      </div>
+    </div>
+    <div class="stat-card high-card">
+      <div class="stat-icon">🔶</div>
+      <div class="stat-body">
+        <div class="stat-value high-val" id="sc-high">0</div>
+        <div class="stat-label">HIGH SEVERITY</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════ MIDDLE: SEVERITY + ENDPOINTS ══════ -->
+  <div class="mid-row">
+
+    <!-- SEVERITY BREAKDOWN -->
+    <div class="panel-box flex-1">
+      <div class="panel-title">SEVERITY BREAKDOWN</div>
+      <div class="severity-bar">
+        <div class="sev-block critical"><span id="sev-critical">0</span><label>CRITICAL</label></div>
+        <div class="sev-block high"><span id="sev-high">0</span><label>HIGH</label></div>
+        <div class="sev-block passed"><span id="sev-passed">0</span><label>CLEAN</label></div>
+      </div>
+      <div class="block-rate" id="block-rate-bar">
+        <div class="brate-label">Block Rate</div>
+        <div class="brate-track"><div class="brate-fill" id="brate-fill" style="width:0%"></div></div>
+        <div class="brate-pct" id="brate-pct">0%</div>
+      </div>
+    </div>
+
+    <!-- PROTECTED ENDPOINTS -->
+    <div class="panel-box flex-1">
+      <div class="panel-title">PROTECTED ENDPOINTS</div>
+      <div class="ep-table">
+        <div class="ep-row ep-head">
+          <span>ENDPOINT</span><span>STATUS</span>
+        </div>
+        <div class="ep-row"><span class="ep-path">/submit/login</span><span class="ep-status online">● GUARDED</span></div>
+        <div class="ep-row"><span class="ep-path">/submit/register</span><span class="ep-status online">● GUARDED</span></div>
+        <div class="ep-row"><span class="ep-path">/submit/search</span><span class="ep-status online">● GUARDED</span></div>
+        <div class="ep-row"><span class="ep-path">/submit/feedback</span><span class="ep-status online">● GUARDED</span></div>
+        <div class="ep-row"><span class="ep-path">/health</span><span class="ep-status probe">● HEALTH CHECK</span></div>
+      </div>
+    </div>
+
+    <!-- GATEWAY INFO -->
+    <div class="panel-box flex-1">
+      <div class="panel-title">GATEWAY STATUS</div>
+      <div class="info-grid">
+        <div class="info-item">
+          <div class="info-label">GATEWAY</div>
+          <div class="info-val online-text">● ONLINE · :5000</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">PROTECTED APP</div>
+          <div class="info-val" id="prot-status-val">checking...</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">DETECTION ENGINE</div>
+          <div class="info-val online-text">● ACTIVE</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">RULES LOADED</div>
+          <div class="info-val online-text">4 ATTACK TYPES</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">PROTECTED SITE</div>
+          <div class="info-val"><a href="/" target="_blank" class="ext-link">localhost:5000 ↗</a></div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">DASHBOARD</div>
+          <div class="info-val online-text">localhost:5000/dashboard</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ══════ LIVE LOG ══════ -->
+  <div class="panel-box log-panel">
+    <div class="log-header-bar">
+      <div class="panel-title" style="margin-bottom:0">LIVE REQUEST LOG</div>
+      <div class="log-controls">
+        <span id="log-count" class="log-count">0 entries</span>
+        <label class="toggle-label">
+          <input type="checkbox" id="auto-refresh" checked>
+          <span class="toggle-track"></span>
+          <span>Auto-refresh</span>
+        </label>
+        <button class="clear-btn" onclick="clearLogs()">⬜ Clear</button>
+      </div>
+    </div>
+
+    <div class="log-wrap">
+      <table class="log-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>TIME</th>
+            <th>METHOD</th>
+            <th>ENDPOINT</th>
+            <th>ATTACK TYPE</th>
+            <th>FIELD</th>
+            <th>PAYLOAD</th>
+            <th>SOURCE IP</th>
+            <th>SEV</th>
+            <th>DECISION</th>
+          </tr>
+        </thead>
+        <tbody id="log-body">
+          <tr class="empty-row">
+            <td colspan="10">Waiting for traffic… Open <a href="/" target="_blank" class="ext-link">localhost:5000</a> and submit a form.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</main>
+
+<!-- ═══════════════════ HOW IT WORKS ════════════════════════ -->
+<div class="how-strip">
+  <div class="how-step"><span>01</span>User opens :5000 — sees protected site</div>
+  <div class="how-arrow">→</div>
+  <div class="how-step"><span>02</span>User submits form</div>
+  <div class="how-arrow">→</div>
+  <div class="how-step"><span>03</span>Gateway intercepts at /submit/*</div>
+  <div class="how-arrow">→</div>
+  <div class="how-step"><span>04</span>Regex engine scans all fields</div>
+  <div class="how-arrow">→</div>
+  <div class="how-step"><span>05</span>Threat → 403 block page · Clean → forward to :5001</div>
+  <div class="how-arrow">→</div>
+  <div class="how-step"><span>06</span>Dashboard updates here in real time</div>
+</div>
+
+<!-- THREAT ALERT OVERLAY -->
+<div class="threat-alert" id="threat-alert">
+  <div class="alert-icon">🚨</div>
+  <div class="alert-text">
+    <div class="alert-title" id="alert-title">THREAT DETECTED</div>
+    <div class="alert-sub" id="alert-sub">SQL Injection · CRITICAL</div>
+  </div>
+</div>
+
+<script src="/static/js/main.js"></script>
+</body>
+</html>

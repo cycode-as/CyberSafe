@@ -1,0 +1,45 @@
+# ── Python ────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+
+# ── Virtual environment ────────────────────────────────────────
+venv/
+.venv/
+env/
+.env/
+
+# ── Environment variables ──────────────────────────────────────
+.env
+.env.*
+*.env
+
+# ── Runtime logs (folder is kept via logs/.gitkeep) ───────────
+logs/*.log
+
+# ── Distribution / packaging ──────────────────────────────────
+build/
+dist/
+*.egg-info/
+*.egg
+
+# ── Testing / type checking ────────────────────────────────────
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# ── Editor config ─────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ── OS artefacts ──────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── Misnamed shell-expansion artefact (local only) ────────────
+{sanitizer,middleware,static/

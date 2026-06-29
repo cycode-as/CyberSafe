@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InfoTech Corporation — Protected Website</title>
+<link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body>
+<nav class="navbar">
+  <div class="nav-brand">🏢 InfoTech Corporation</div>
+  <div class="nav-links">
+    <a href="/">Home</a>
+    <a href="/login">Login</a>
+    <a href="/register">Register</a>
+    <a href="/search">Search</a>
+    <a href="/feedback">Feedback</a>
+  </div>
+</nav>
+<main class="container">
+  <div class="hero">
+    <h1>Welcome to InfoTech Corporation</h1>
+    <p>This is a demo website protected by <strong>CyberSafe WAF</strong> running on port 5000.</p>
+    <p class="note">All requests you see here have already been inspected and cleared by the WAF gateway.</p>
+    <div class="cta-row">
+      <a class="btn" href="/login">Login</a>
+      <a class="btn btn-outline" href="/register">Register</a>
+    </div>
+  </div>
+  <div class="feature-grid">
+    <div class="feature-card">
+      <div class="f-icon">🔐</div>
+      <h3>Secure Login</h3>
+      <p>User authentication endpoint, protected against SQL injection by the WAF.</p>
+    </div>
+    <div class="feature-card">
+      <div class="f-icon">🔍</div>
+      <h3>Search</h3>
+      <p>Full-text search — malicious queries are blocked before they reach here.</p>
+    </div>
+    <div class="feature-card">
+      <div class="f-icon">💬</div>
+      <h3>Feedback</h3>
+      <p>User feedback form, shielded from XSS payloads by the WAF layer.</p>
+    </div>
+    <div class="feature-card">
+      <div class="f-icon">📝</div>
+      <h3>Registration</h3>
+      <p>Account creation endpoint — command injection attempts never arrive here.</p>
+    </div>
+  </div>
+</main>
+<footer class="footer">
+  <small>Protected by ⬡ CyberSafe WAF · All traffic filtered on port 5000</small>
+</footer>
+</body>
+</html>
